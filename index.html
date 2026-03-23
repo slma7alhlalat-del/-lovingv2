@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loving Homes | فخامة ورعاية</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* --- إضافات الـ CSS للوضع الليلي وأدوات الوصول --- */
+        :root {
+            --primary: #ff4757;
+            --dark-bg: #121212;
+            --dark-card: #1e1e1e;
+            --dark-text: #f1f1f1;
+        }
+
+        /* شريط أدوات إمكانية الوصول */
+        .accessibility-panel {
+            position: fixed;
+            top: 100px;
+            left: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            z-index: 2000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .acc-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            border: none;
+            background: white;
+            color: var(--primary);
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .acc-btn:hover {
+            background: var(--primary);
+            color: white;
+            transform: scale(1.1);
+        }
+
+        /* نمط الوضع الليلي (Dark Mode) */
+        body.dark-mode {
+            background-color: var(--dark-bg);
+            color: var(--dark-text);
+        }
+
+        body.dark-mode nav { background: rgba(18, 18, 18, 0.95); }
+        body.dark-mode .card { background: var(--dark-card); border: 1px solid #333; }
+        body.dark-mode p, body.dark-mode h2, body.dark-mode h3 { color: var(--dark-text); }
+        body.dark-mode .nav-links a { color: var(--dark-text); }
+        body.dark-mode .accessibility-panel { background: rgba(30, 30, 30, 0.9); }
+
+        /* تنسيق أداة الترجمة */
+        #google_translate_element {
+            margin-top: 5px;
+        }
+        .goog-te-gadget-simple {
+            border-radius: 20px !important;
+            padding: 5px !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="accessibility-panel">
+        <button class="acc-btn" onclick="toggleDarkMode()" title="وضع ليلي/نهاري">🌓</button>
+        <button class="acc-btn" onclick="changeFontSize('increase')" title="تكبير الخط">A+</button>
+        <button class="acc-btn" onclick="changeFontSize('decrease')" title="تصغير الخط">A-</button>
+        <div id="google_translate_element"></div>
+    </div>
+
+    <div class="accessibility-panel">
+    <button class="acc-btn" onclick="toggleDarkMode()" title="وضع ليلي">🌓</button>
+    <button class="acc-btn" onclick="changeFontSize('increase')" title="تكبير الخط">A+</button>
+    <button class="acc-btn" onclick="changeFontSize('decrease')" title="تصغير الخط">A-</button>
+    <button class="acc-btn" onclick="toggleSpeech()" title="قراءة الصفحة">🔊</button>
+    <div id="google_translate_element"></div>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">🐾 Loving<span>Homes</span></a>
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفندق</a>
+        <a href="rooms.html">الخدمات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="offers.html">العروض</a>
+        <a href="booking.html">الحجز</a>
+        <a href="services.html">الموقع</a>
+        <a href="contact.html">اتصل بنا</a>
+    </div>
+</nav>
+
+    <header class="hero">
+        <h1>فندق Loving Homes</h1>
+        <p>مستوى جديد من الرفاهية لأصدقائك الأليفة في قلب عمان</p>
+        <a href="booking.html" class="btn-main">احجز إقامة حيوانك الآن</a>
+    </header>
+
+    <div class="container">
+        <h2 class="section-title">لماذا نحن الخيار الأول؟</h2>
+        <div class="grid">
+            <div class="card">
+                <img src="images/khdmat.png" alt="خدماتنا">
+                <div class="card-content">
+                    <h3>رعاية VIP</h3>
+                    <p>كاميرات مراقبة وتحديثات يومية بالصور والفيديو لضمان اطمئنانكم.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/akl.png" alt="طعام فخم">
+                <div class="card-content">
+                    <h3>بوفيه مفتوح</h3>
+                    <p>أرقى أنواع الطعام الصحي المحضر خصيصاً لكل قط وكلب حسب احتياجه.</p>
+                </div>
+            </div>
+            <div class="card">
+                <img src="images/bsabes.png" alt="قطة سعيدة">
+                <div class="card-content">
+                    <h3>أجواء عائلية</h3>
+                    <p>بيئة دافئة وآمنة تجعل حيوانك يشعر وكأنه لم يغادر منزله أبداً.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. وظيفة الوضع الليلي
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const mode = document.body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('userTheme', mode);
+        }
+
+        // 2. وظيفة تكبير وتصغير الخط
+        let fontSizePercent = 100;
+        function changeFontSize(type) {
+            const body = document.body;
+            if (type === 'increase' && fontSizePercent < 150) {
+                fontSizePercent += 10;
+            } else if (type === 'decrease' && fontSizePercent > 80) {
+                fontSizePercent -= 10;
+            }
+            body.style.fontSize = fontSizePercent + '%';
+        }
+
+        // 3. حفظ التفضيلات عند التحميل
+        window.onload = () => {
+            if (localStorage.getItem('userTheme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        };
+
+        // 4. تهيئة ترجمة جوجل
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'ar',
+                includedLanguages: 'en,fr,es,tr', // اللغات التي تريدها
+                layout: google.translate.TranslateElement.InlineLayout.SIMPLE
+            }, 'google_translate_element');
+        }
+    </script>
+    
+    <script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>احجز إقامة</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="accessibility-panel">
+    <button class="acc-btn" onclick="toggleDarkMode()" title="وضع ليلي">🌓</button>
+    <button class="acc-btn" onclick="changeFontSize('increase')" title="تكبير الخط">A+</button>
+    <button class="acc-btn" onclick="changeFontSize('decrease')" title="تصغير الخط">A-</button>
+    <button class="acc-btn" onclick="toggleSpeech()" title="قراءة الصفحة">🔊</button>
+    <div id="google_translate_element"></div>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">🐾 Loving<span>Homes</span></a>
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفندق</a>
+        <a href="rooms.html">الخدمات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="offers.html">العروض</a>
+        <a href="booking.html">الحجز</a>
+        <a href="services.html">الموقع</a>
+        <a href="contact.html">اتصل بنا</a>
+    </div>
+</nav>
+    <div class="container" style="margin-top: 150px;">
+        <div style="max-width: 700px; margin: 0 auto; background: white; padding: 40px; border-radius: 30px; box-shadow: var(--shadow);">
+            <h2 style="text-align: center; margin-bottom: 30px; color: var(--primary);">📝 حجز إقامة فاخرة</h2>
+            <form>
+                <input type="text" placeholder="اسم الأليف">
+                <select><option>نوع الحيوان</option><option>قط 🐱</option><option>كلب 🐶</option></select>
+                <input type="date">
+                <textarea placeholder="ملاحظات هامة عن التغذية أو الأدوية.." rows="4"></textarea>
+                <button class="btn-main" style="width: 100%;">تأكيد الطلب</button>
+            </form>
+        </div>
+    </div>
+    <div class="page-nav">
+        <a href="offers.html" class="circle-btn">→</a>
+        <a href="services.html" class="circle-btn">←</a>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>

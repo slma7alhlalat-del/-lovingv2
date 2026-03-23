@@ -1,0 +1,239 @@
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap');
+
+:root {
+    --primary: #ff4757;
+    --dark: #1e272e;
+    --light: #f1f2f6;
+    --glass: rgba(255, 255, 255, 0.8);
+    --shadow: 0 15px 35px rgba(0,0,0,0.1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+
+body { 
+    font-family: 'Cairo', sans-serif; 
+    direction: rtl; 
+    background: #f8f9fa; 
+    color: var(--dark);
+    overflow-x: hidden;
+}
+
+/* القائمة العلوية السينمائية */
+nav {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 8%; background: var(--glass);
+    backdrop-filter: blur(15px); position: fixed; width: 100%; top: 0; z-index: 1000;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.logo { font-size: 1.8rem; font-weight: 800; color: var(--primary); text-decoration: none; letter-spacing: -1px; }
+.nav-links a { 
+    margin-right: 20px; text-decoration: none; color: var(--dark); 
+    font-weight: 600; font-size: 0.95rem; transition: 0.3s;
+    position: relative; padding: 5px 0;
+}
+.nav-links a::after {
+    content: ''; position: absolute; bottom: 0; right: 0; width: 0; height: 2px;
+    background: var(--primary); transition: 0.3s;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* قسم الهيرو العملاق */
+.hero {
+    height: 100vh; background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.3)), url('../images/hoteel.png') center/cover no-repeat;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    color: white; text-align: center; clip-path: ellipse(150% 100% at 50% 0%);
+}
+
+.hero h1 { font-size: 4.5rem; font-weight: 800; margin-bottom: 15px; animation: fadeInDown 1s ease; }
+.hero p { font-size: 1.5rem; max-width: 700px; opacity: 0.9; margin-bottom: 30px; }
+
+/* الكروت والتنسيق الاحترافي */
+.container { max-width: 1200px; margin: 80px auto; padding: 0 20px; }
+.section-title { text-align: center; margin-bottom: 50px; font-size: 2.5rem; position: relative; }
+.section-title::before { content: '🐾'; display: block; font-size: 1rem; color: var(--primary); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 40px; }
+
+.card {
+    background: white; border-radius: 30px; overflow: hidden; box-shadow: var(--shadow);
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); position: relative;
+}
+.card:hover { transform: translateY(-15px); }
+.card img { width: 100%; height: 280px; object-fit: cover; transition: 0.5s; }
+.card:hover img { transform: scale(1.1); }
+
+.card-content { padding: 30px; text-align: center; }
+.card-content h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--primary); }
+
+/* الأزرار الراقية */
+.btn-main {
+    padding: 15px 45px; background: var(--primary); color: white; border-radius: 50px;
+    text-decoration: none; font-weight: 700; font-size: 1.1rem; border: none;
+    cursor: pointer; transition: 0.4s; box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+}
+.btn-main:hover { transform: scale(1.05); box-shadow: 0 15px 30px rgba(255, 71, 87, 0.5); }
+
+/* فورم الحجز الزجاجي */
+.glass-form {
+    background: white; padding: 50px; border-radius: 40px; box-shadow: var(--shadow);
+    max-width: 800px; margin: 0 auto; border: 1px solid rgba(0,0,0,0.05);
+}
+input, select, textarea {
+    width: 100%; padding: 18px; margin: 10px 0 25px; border: 1px solid #eee;
+    border-radius: 15px; font-family: inherit; transition: 0.3s; background: #f9f9f9;
+}
+input:focus { border-color: var(--primary); outline: none; background: white; }
+
+/* الخريطة */
+#map { height: 550px; border-radius: 40px; box-shadow: var(--shadow); border: 15px solid white; }
+
+/* أزرار التنقل السفلية */
+.page-nav { display: flex; justify-content: center; gap: 30px; margin: 80px 0; }
+.circle-btn {
+    width: 60px; height: 60px; border: 2px solid var(--primary); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--primary); text-decoration: none; font-size: 1.5rem; transition: 0.4s;
+}
+.circle-btn:hover { background: var(--primary); color: white; transform: rotate(360deg); }
+
+footer { background: var(--dark); color: white; padding: 80px 0; text-align: center; clip-path: polygon(0 15%, 100% 0, 100% 100%, 0% 100%); }
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* تنسيق فيديو اليوتيوب ليتناسب مع الكروت */
+.video-container {
+    position: relative;
+    width: 100%;
+    height: 300px; /* نفس ارتفاع الصور عندك */
+    overflow: hidden;
+    border-radius: 25px 25px 0 0;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+/* تصميم شريط الأدوات */
+.accessibility-bar {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    z-index: 9999;
+}
+
+.accessibility-bar button {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    border: none;
+    background: var(--primary, #ff4d4d);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.accessibility-bar button:hover {
+    transform: scale(1.1);
+}
+
+/* تعريف الوضع الليلي */
+body.dark-mode {
+    background-color: #1a1a1a !important;
+    color: #ffffff !important;
+}
+
+body.dark-mode nav, body.dark-mode .accessibility-panel {
+    background-color: #2d2d2d !important;
+    color: white !important;
+}
+
+body.dark-mode a {
+    color: #ff4757 !important;
+}
+
+/* --- تنسيق القائمة الجانبية والأزرار الجديد --- */
+:root {
+    --primary: #ff4757;
+    --side-width: 240px;
+}
+
+body {
+    margin: 0;
+    padding-right: var(--side-width); /* إزاحة المحتوى لليسار لترك مساحة للقائمة */
+    transition: background 0.3s, font-size 0.2s;
+}
+
+/* القائمة الجانبية الثابتة على اليمين */
+nav {
+    position: fixed;
+    right: 0;
+    top: 0;
+    width: var(--side-width);
+    height: 100vh;
+    background: #ffffff;
+    box-shadow: -2px 0 15px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    padding: 30px 15px;
+    z-index: 2000;
+}
+
+.nav-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 40px;
+}
+
+.nav-links a {
+    padding: 12px 20px;
+    text-decoration: none;
+    color: #333;
+    border-radius: 12px;
+    transition: 0.3s;
+    font-weight: bold;
+}
+
+.nav-links a:hover { background: #fff1f2; color: var(--primary); }
+
+/* لوحة إمكانية الوصول - شريط أنيق أسفل القائمة */
+.accessibility-panel {
+    margin-top: auto; /* يدفع الأزرار لأسفل القائمة */
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+}
+
+.acc-btn {
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #f8f9fa;
+    cursor: pointer;
+    font-size: 1.1rem;
+    transition: 0.3s;
+}
+
+.acc-btn:hover { background: var(--primary); color: white; }
+
+/* الوضع الليلي */
+body.dark-mode { background: #121212 !important; color: white !important; }
+body.dark-mode nav { background: #1e1e1e; border-left: 1px solid #333; }
+body.dark-mode .nav-links a { color: #eee; }
+body.dark-mode .card, body.dark-mode div[style*="background: white"] { 
+    background: #252525 !important; color: white !important; 
+}

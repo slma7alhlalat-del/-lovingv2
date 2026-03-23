@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>موقعنا</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+    <div class="accessibility-panel">
+    <button class="acc-btn" onclick="toggleDarkMode()" title="وضع ليلي">🌓</button>
+    <button class="acc-btn" onclick="changeFontSize('increase')" title="تكبير الخط">A+</button>
+    <button class="acc-btn" onclick="changeFontSize('decrease')" title="تصغير الخط">A-</button>
+    <button class="acc-btn" onclick="toggleSpeech()" title="قراءة الصفحة">🔊</button>
+    <div id="google_translate_element"></div>
+</div>
+
+<nav>
+    <a href="index.html" class="logo">🐾 Loving<span>Homes</span></a>
+    <div class="nav-links">
+        <a href="index.html">الرئيسية</a>
+        <a href="about.html">عن الفندق</a>
+        <a href="rooms.html">الخدمات</a>
+        <a href="gallery.html">المعرض</a>
+        <a href="offers.html">العروض</a>
+        <a href="booking.html">الحجز</a>
+        <a href="services.html">الموقع</a>
+        <a href="contact.html">اتصل بنا</a>
+    </div>
+</nav>
+    <div class="container" style="margin-top: 120px;">
+        <h2 class="section-title">📍 أين نقع؟</h2>
+        <div id="map"></div>
+        <div style="margin-top: 20px; text-align: center; color: #666;">عمان، الأردن - بالقرب من الدوار السابع</div>
+    </div>
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script>
+        var map = L.map('map').setView([31.9539, 35.9106], 17);
+        L.tileLayer('https://{s}.google.com/vt/lyrs=s,h&x={x}&y={y}&z={z}',{subdomains:['mt0','mt1','mt2','mt3']}).addTo(map);
+        L.marker([31.9539, 35.9106]).addTo(map).bindPopup('Loving Homes Hotel').openPopup();
+    </script>
+    <div class="page-nav">
+        <a href="booking.html" class="circle-btn">→</a>
+        <a href="contact.html" class="circle-btn">←</a>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
